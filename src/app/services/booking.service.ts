@@ -9,5 +9,17 @@ export interface IBookingService {
   cancel(png: string): void;
 }
 
+export abstract class BaseService<T> {
+  protected items: T[];
+
+  constructor(items: T[]) {
+    this.items = items;
+  }
+
+  protected generateId(): string {
+    throw new Error('');
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class BookingService {}

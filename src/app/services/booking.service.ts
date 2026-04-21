@@ -22,4 +22,19 @@ export abstract class BaseService<T> {
 }
 
 @Injectable({ providedIn: 'root' })
-export class BookingService {}
+export class BookingService extends BaseService implements IBookingService {
+  protected items: Booking[];
+
+  getAll(): Observable<Booking[] | undefined> {
+    throw new Error('Method not implemented.');
+  }
+  getByCode(png: string): Observable<Booking | undefined> {
+    throw new Error('Method not implemented.');
+  }
+  create(data: Booking): void {
+    throw new Error('Method not implemented.');
+  }
+  cancel(png: string): void {
+    throw new Error('Method not implemented.');
+  }
+}

@@ -7,3 +7,7 @@ export function getConfirmedBookings(bookings: Booking[]): Booking[] {
 export function calculateTotalRevenue(bookings: Booking[]): number {
   return bookings.reduce((acc, value) => acc + value.totalPrice, 0);
 }
+
+export function getPassengerEmails(booking: Booking): string[] {
+  return booking.passengers.map((passenger) => passenger.email);
+}

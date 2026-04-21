@@ -19,7 +19,7 @@ export interface Passenger {
 
 export interface Booking {
   id: string;
-  png: string;
+  pnr: string;
   flights: Flight[];
   passengers: Passenger[];
   status: string;

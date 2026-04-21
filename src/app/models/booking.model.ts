@@ -1,5 +1,7 @@
 export type BookingStatus = 'confirmed' | 'pending' | 'cancelled' | 'checked-in';
 
+export type DocumentType = 'passpoer' | 'dni' | 'nie';
+
 export interface Flight {
   flightNumber: number;
   origin: string;
@@ -15,7 +17,7 @@ export interface Passenger {
   lastName: string;
   email: string;
   dateOfBirth: Date;
-  documentType: string;
+  documentType: DocumentType;
   documentNumber: number;
 }
 

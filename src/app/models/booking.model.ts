@@ -1,3 +1,5 @@
+export type BookingStatus = 'confirmed' | 'pending' | 'cancelled' | 'checked-in';
+
 export interface Flight {
   flightNumber: number;
   origin: string;
@@ -22,7 +24,7 @@ export interface Booking {
   png: string;
   flights: Flight[];
   passengers: Passenger[];
-  status: string;
+  status: BookingStatus;
   totalPrice: number;
   createdAt: Date;
 }

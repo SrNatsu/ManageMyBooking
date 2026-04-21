@@ -16,3 +16,13 @@ export interface Passenger {
   documentType: string;
   documentNumber: number;
 }
+
+export interface Booking {
+  id: string;
+  png: string;
+  flights: Flight[];
+  passengers: Passenger[];
+  status: string;
+  totalPrice: number;
+  createdAt: Date;
+}

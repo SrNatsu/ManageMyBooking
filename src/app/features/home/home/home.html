@@ -1,0 +1,11 @@
+<form (submit)="onSubmit()" [formGroup]="form">
+  <mat-form-field class="example-full-width">
+    <mat-label>PNR</mat-label>
+    <input matInput placeholder="ABC123" formControlName="pnr">
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Email</mat-label>
+    <input matInput placeholder="correo@ejemplo.com" formControlName="email">
+  </mat-form-field>
+</form>

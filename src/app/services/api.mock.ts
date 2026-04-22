@@ -102,9 +102,13 @@ export class ApiMockService {
   }
 
   async getCompleteBookingData(pnr: string): Promise<[Booking, Passenger[]]> {
-    const booking = await this.fetchBooking(pnr);
-    const passengers = await this.fetchPassengers(pnr);
+    try {
+      const booking = await this.fetchBooking(pnr);
+      const passengers = await this.fetchPassengers(pnr);
 
-    return [booking, passengers];
+      return [booking, passengers];
+    } catch (error) {
+      throw new Error('Error while fetching complete booking data');
+    }
   }
 }

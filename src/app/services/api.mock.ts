@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Booking } from '../models/booking.model';
+import { Booking, Passenger } from '../models/booking.model';
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -85,5 +85,19 @@ export class ApiMockService {
     }
 
     return booking;
+  }
+
+  async fetchPassengers(bookingPnr: string): Promise<Passenger[]> {
+    await delay(300);
+
+    const booking = await this.fetchBooking(bookingPnr);
+
+    const passengers = booking.passengers;
+
+    if (!passengers || passengers.length === 0) {
+      throw new Error('Passengers not found');
+    }
+
+    return passengers;
   }
 }

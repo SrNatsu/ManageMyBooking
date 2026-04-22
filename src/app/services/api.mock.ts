@@ -100,4 +100,11 @@ export class ApiMockService {
 
     return passengers;
   }
+
+  async getCompleteBookingData(pnr: string): Promise<[Booking, Passenger[]]> {
+    const booking = await this.fetchBooking(pnr);
+    const passengers = await this.fetchPassengers(pnr);
+
+    return [booking, passengers];
+  }
 }

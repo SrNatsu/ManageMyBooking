@@ -8,4 +8,8 @@
     <mat-label>Email</mat-label>
     <input matInput placeholder="correo@ejemplo.com" formControlName="email">
   </mat-form-field>
+
+  <button mat-flat-button type="submit" class="submit-btn" [disabled]="form.invalid">
+    Buscar reserva
+  </button>
 </form>

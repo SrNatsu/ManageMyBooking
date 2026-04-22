@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -10,6 +11,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './home.scss',
 })
 export class Home implements OnInit {
+  private _router = inject(Router);
   public form!: FormGroup;
 
   ngOnInit(): void {
@@ -21,7 +23,9 @@ export class Home implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
-      console.log(this.form.getRawValue());
+      // console.log(this.form.getRawValue());
+      const { pnr } = this.form.getRawValue();
+      this._router.parseUrl(`/booking/${pnr}`);
     }
   }
 }

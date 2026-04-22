@@ -2,11 +2,26 @@
   <mat-form-field class="example-full-width">
     <mat-label>PNR</mat-label>
     <input matInput placeholder="ABC123" formControlName="pnr">
+    @if (form.controls['pnr'].hasError('required')) {
+    <mat-error>El PNR es obligatorio.</mat-error>
+    }
+    @if (form.controls['pnr'].hasError('minlength')) {
+    <mat-error>El PNR debe tener mínimo 6 caracteres.</mat-error>
+    }
+    @if (form.controls['pnr'].hasError('maxlength')) {
+    <mat-error>El PNR debe tener máximo 6 caracteres.</mat-error>
+    }
   </mat-form-field>
 
   <mat-form-field class="example-full-width">
     <mat-label>Email</mat-label>
     <input matInput placeholder="correo@ejemplo.com" formControlName="email">
+    @if (form.controls['email'].hasError('required')) {
+    <mat-error>El email es obligatorio.</mat-error>
+    }
+    @if (form.controls['email'].hasError('pattern')) {
+    <mat-error>El email no tiene un formato válido.</mat-error>
+    }
   </mat-form-field>
 
   <button mat-flat-button type="submit" class="submit-btn" [disabled]="form.invalid">

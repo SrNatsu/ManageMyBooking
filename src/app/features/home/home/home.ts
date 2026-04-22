@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router } from '@angular/router';
@@ -16,8 +16,12 @@ export class Home implements OnInit {
 
   ngOnInit(): void {
     this.form = new FormGroup({
-      pnr: new FormControl('', []),
-      email: new FormControl('', []),
+      pnr: new FormControl('', [
+        Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(6),
+      ]),
+      email: new FormControl('', [Validators.required, Validators.email]),
     });
   }
 

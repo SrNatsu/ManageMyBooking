@@ -111,4 +111,8 @@ export class ApiMockService {
       throw new Error('Error while fetching complete booking data');
     }
   }
+
+  fetchMultipleBookings(pnrs: string[]): Promise<Booking[]> {
+    return Promise.all(pnrs.map((pnr) => this.fetchBooking(pnr)));
+  }
 }

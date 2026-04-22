@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { Booking } from '../models/booking.model';
+import { Booking } from '@models/booking.model';
 import { Observable, of } from 'rxjs';
-
 const ITEMS: Booking[] = [
   {
     id: 'abc123',

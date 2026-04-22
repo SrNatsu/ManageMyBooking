@@ -33,3 +33,12 @@ export function groupBookingsByStatus(bookings: Booking[]): Record<BookingStatus
     pending: pendingBookings,
   };
 }
+
+export function hasMinorPassengers(booking: Booking): boolean {
+  return booking.passengers.some((passenger) => {
+    const birthdate = passenger.dateOfBirth;
+    const timeDiff = Math.abs(Date.now() - birthdate.getTime());
+    const age = Math.floor(timeDiff / (1000 * 3600 * 24) / 365);
+    return age < 18;
+  });
+}
